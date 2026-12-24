@@ -8,6 +8,8 @@ LoTP.Splash.prototype = {
 
         // Here we load the assets required for our preloader (in this case a 
         // background and a loading bar)
+        // Images stay in the top-level asset/ folder, one level above legacy/
+        this.load.baseURL = '../';
         this.load.image('back', 'asset/Background.png');
         this.load.image('phy','asset/PhysicsTitle.png');
         this.load.image('box','asset/TitleBox.png');
