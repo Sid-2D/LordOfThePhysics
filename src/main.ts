@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import './styles.css';
 import { GAME_HEIGHT } from './physics/coords';
 import { viewWidthForScreen } from './render/Viewport';
+import { setupSideways } from './render/Sideways';
 import { MenuScene } from './scenes/MenuScene';
 import { LevelSelectScene } from './scenes/LevelSelectScene';
 import { PlayScene } from './scenes/PlayScene';
@@ -41,12 +42,11 @@ async function boot(): Promise<void> {
 
   const game = new Phaser.Game(config);
 
-  const portrait = window.matchMedia('(orientation: portrait) and (max-width: 900px)');
   const applyViewSize = (): void => {
     const w = viewWidthForScreen();
     if (game.scale.gameSize.width !== w) game.scale.setGameSize(w, GAME_HEIGHT);
   };
-  portrait.addEventListener('change', applyViewSize);
+  game.events.once(Phaser.Core.Events.READY, () => setupSideways(game, applyViewSize));
 }
 
 void boot();

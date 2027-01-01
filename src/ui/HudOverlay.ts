@@ -1,5 +1,6 @@
 import { LevelDefinition, SliderRange } from '../levels/types';
 import { PhysicsTelemetry } from '../physics/PhysicsWorld';
+import { makeSidewaysButton } from '../render/Sideways';
 
 export interface HudCallbacks {
   onFrictionChange: (val: number) => void;
@@ -100,6 +101,7 @@ export class HudOverlay {
     rightWrap.appendChild(this.makeBtn('↻ reset', () => this.cb.onReset(), 'warn'));
     rightWrap.appendChild(this.makeBtn('levels', () => this.cb.onLevelSelect()));
     rightWrap.appendChild(this.makeBtn('menu', () => this.cb.onBackToMenu()));
+    rightWrap.appendChild(makeSidewaysButton());
 
     top.appendChild(leftPill);
     top.appendChild(rightWrap);

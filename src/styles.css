@@ -643,6 +643,10 @@ body {
   }
 }
 
+.sideways-btn {
+  display: none;
+}
+
 /* Touch devices: bigger slider handles, and hold-to-spin buttons must not scroll or select. */
 @media (pointer: coarse) {
   .physics-range {
@@ -674,185 +678,259 @@ body {
  * objective, controls, modal host) become rows of the #game-shell grid.
  */
 @media (orientation: portrait) and (max-width: 900px) {
-  #app {
-    padding: 0;
-    align-items: stretch;
+  html:not(.sideways) {
+    #app {
+      padding: 0;
+      align-items: stretch;
+    }
+
+    #game-shell {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      grid-auto-rows: auto;
+      align-content: start;
+      row-gap: 8px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background: radial-gradient(circle at 50% 0%, var(--maroon) 0%, var(--maroon-deep) 80%);
+    }
+
+    /* Level select is all DOM; its canvas is only a backdrop. */
+    #game-shell:has(.level-grid) #phaser-root {
+      display: none;
+    }
+
+    /* Canvas-only screens (main menu) sit centred. */
+    #game-shell:not(:has(.hud-top)) {
+      align-content: center;
+    }
+
+    #phaser-root {
+      grid-row: 2;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      background: var(--maroon);
+      border-block: 3px solid var(--maroon-ink);
+    }
+
+    #hud-root {
+      display: contents;
+      font-size: 14px;
+    }
+
+    #hud-root > * {
+      margin-inline: 8px;
+    }
+
+    /* Compact top bar: title + telemetry on one row, actions after it. */
+    .hud-top {
+      grid-row: 1;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+    }
+
+    .hud-top > .hud-pill:first-child {
+      flex: 1 1 auto;
+      padding: 4px 9px;
+    }
+
+    .hud-top > .hud-actions {
+      display: contents;
+    }
+
+    .hud-top .hud-telemetry {
+      flex: 0 1 auto;
+      gap: 8px;
+      font-size: 0.8em;
+      padding: 4px 8px;
+    }
+
+    .hud-top .hud-btn {
+      flex: 1 1 auto;
+      padding: 4px 8px;
+      min-height: 36px;
+      font-size: 0.86em;
+    }
+
+    .hud-level-name {
+      font-size: 1.05em;
+    }
+
+    /* Objective sits between the top bar and the level view, as a slim one-line strip. */
+    #game-shell:has(.hud-objective-banner) #phaser-root {
+      grid-row: 3;
+    }
+
+    .hud-objective-banner {
+      grid-row: 2;
+      align-self: stretch;
+      max-width: none;
+      margin-top: 0;
+      font-size: 0.82em;
+      padding: 3px 8px;
+    }
+
+    .hud-bottom {
+      margin-top: 0;
+      padding-bottom: 10px;
+    }
+
+    .hud-dock {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      align-items: end;
+      gap: 12px 14px;
+      padding: 10px 12px;
+    }
+
+    .slider-control {
+      max-width: none;
+      min-width: 0;
+    }
+
+    .gravity-compass {
+      justify-self: center;
+    }
+
+    .action-pad {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .action-pad .hud-btn {
+      min-height: 54px;
+      font-size: 1.02em;
+    }
+
+    .action-pad .hud-btn:only-child,
+    .action-pad .hud-btn:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .lesson-card {
+      max-width: none;
+      margin-top: 0 !important;
+    }
+
+    .level-select-body {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Chapter tabs collapse to "ch 1 … ch 5" in one row; the blurb below names the chapter. */
+    .chapter-tabs {
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+
+    .chapter-tabs .hud-btn {
+      flex: 1 1 0;
+      padding: 4px 0;
+    }
+
+    .chapter-tabs .hud-btn span:last-child {
+      display: none;
+    }
+
+    .level-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .level-card {
+      min-height: 0;
+    }
+
+    .hud-modal-backdrop {
+      position: fixed;
+    }
+
+    .hud-modal {
+      width: min(92vw, 420px);
+    }
   }
 
-  #game-shell {
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    grid-auto-rows: auto;
-    align-content: start;
-    row-gap: 8px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-    background: radial-gradient(circle at 50% 0%, var(--maroon) 0%, var(--maroon-deep) 80%);
+  /* Short screens (small iPhones, or with browser bars showing): keep the controls in view. */
+  @media (max-height: 640px) {
+    html:not(.sideways) {
+      .hud-top .hud-telemetry {
+        display: none;
+      }
+
+      #game-shell:has(.hud-top) {
+        row-gap: 6px;
+      }
+
+      #game-shell:has(.hud-top) #phaser-root {
+        width: min(100%, calc(100vh - 262px));
+        width: min(100%, calc(100dvh - 262px));
+        justify-self: center;
+      }
+    }
   }
 
-  /* Level select is all DOM; its canvas is only a backdrop. */
-  #game-shell:has(.level-grid) #phaser-root {
+  /* "sideways view" button: below the menu, or in the top bar of a level. */
+  .sideways-btn {
+    display: block;
+  }
+
+  .sideways-btn.menu-only {
+    position: absolute;
+    left: 50%;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 5;
+  }
+
+  #app:has(#hud-root > *) .menu-only {
     display: none;
   }
 
-  /* Canvas-only screens (main menu) sit centred. */
-  #game-shell:not(:has(.hud-top)) {
-    align-content: center;
-  }
+  /* The landscape layout, turned 90 degrees to fill a phone held upright (see Sideways.ts). */
+  html.sideways {
+    #app {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100vh;
+      width: 100dvh;
+      height: 100vw;
+      transform-origin: 0 0;
+      transform: translateX(100vw) rotate(90deg);
+    }
 
-  #phaser-root {
-    grid-row: 2;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    background: var(--maroon);
-    border-block: 3px solid var(--maroon-ink);
-  }
+    #game-shell {
+      width: min(100vh - 16px, calc((100vw - 16px) * 16 / 9));
+      width: min(100dvh - 16px, calc((100vw - 16px) * 16 / 9));
+      height: min(100vw - 16px, calc((100vh - 16px) * 9 / 16));
+      height: min(100vw - 16px, calc((100dvh - 16px) * 9 / 16));
+    }
 
-  #hud-root {
-    display: contents;
-    font-size: 14px;
-  }
+    #phaser-root canvas {
+      margin: 0 !important;
+    }
 
-  #hud-root > * {
-    margin-inline: 8px;
-  }
+    .physics-range {
+      touch-action: none;
+    }
 
-  /* Compact top bar: title + telemetry on one row, actions after it. */
-  .hud-top {
-    grid-row: 1;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding-top: 6px;
-  }
-
-  .hud-top > .hud-pill:first-child {
-    flex: 1 1 auto;
-    padding: 4px 9px;
-  }
-
-  .hud-top > .hud-actions {
-    display: contents;
-  }
-
-  .hud-top .hud-telemetry {
-    flex: 0 1 auto;
-    gap: 8px;
-    font-size: 0.8em;
-    padding: 4px 8px;
-  }
-
-  .hud-top .hud-btn {
-    flex: 1 1 auto;
-    padding: 4px 8px;
-    min-height: 36px;
-    font-size: 0.86em;
-  }
-
-  .hud-level-name {
-    font-size: 1.05em;
-  }
-
-  /* Objective sits between the top bar and the level view, as a slim one-line strip. */
-  #game-shell:has(.hud-objective-banner) #phaser-root {
-    grid-row: 3;
-  }
-
-  .hud-objective-banner {
-    grid-row: 2;
-    align-self: stretch;
-    max-width: none;
-    margin-top: 0;
-    font-size: 0.82em;
-    padding: 3px 8px;
-  }
-
-  .hud-bottom {
-    margin-top: 0;
-    padding-bottom: 10px;
-  }
-
-  .hud-dock {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    align-items: end;
-    gap: 12px 14px;
-    padding: 10px 12px;
-  }
-
-  .slider-control {
-    max-width: none;
-    min-width: 0;
-  }
-
-  .gravity-compass {
-    justify-self: center;
-  }
-
-  .action-pad {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .action-pad .hud-btn {
-    min-height: 54px;
-    font-size: 1.02em;
-  }
-
-  .action-pad .hud-btn:only-child,
-  .action-pad .hud-btn:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .lesson-card {
-    max-width: none;
-    margin-top: 0 !important;
-  }
-
-  .level-select-body {
-    margin: 0;
-    padding: 0;
-  }
-
-  /* Chapter tabs collapse to "ch 1 … ch 5" in one row; the blurb below names the chapter. */
-  .chapter-tabs {
-    flex-wrap: nowrap;
-    gap: 6px;
-  }
-
-  .chapter-tabs .hud-btn {
-    flex: 1 1 0;
-    padding: 4px 0;
-  }
-
-  .chapter-tabs .hud-btn span:last-child {
-    display: none;
-  }
-
-  .level-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .level-card {
-    min-height: 0;
-  }
-
-  .hud-modal-backdrop {
-    position: fixed;
-  }
-
-  .hud-modal {
-    width: min(92vw, 420px);
+    .sideways-btn.menu-only {
+      left: auto;
+      right: 14px;
+      bottom: 14px;
+      transform: none;
+    }
   }
 }

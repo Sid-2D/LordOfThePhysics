@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../physics/coords';
+import { isSideways, isUprightPhone } from './Sideways';
 
 /**
  * Every level is laid out on a 1280x720 world. On a phone held upright the game canvas is a
@@ -13,7 +14,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../physics/coords';
 export const PORTRAIT_VIEW_WIDTH = 720;
 
 export function isPortraitPhone(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia('(orientation: portrait) and (max-width: 900px)').matches;
+  return isUprightPhone() && !isSideways();
 }
 
 export function viewWidthForScreen(): number {
