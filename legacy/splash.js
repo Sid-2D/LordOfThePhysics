@@ -6,6 +6,11 @@ LoTP.Splash.prototype = {
   
     preload: function () {
 
+        // Fit the screen from the first frame, so phones never see the full-size canvas
+        this.scale.pageAlignVertically = true;
+        this.scale.scaleMode = Phaser.ScaleManager.SHOW_ALL;
+        this.scale.pageAlignHorizontally = true;
+
         // Here we load the assets required for our preloader (in this case a 
         // background and a loading bar)
         // Images stay in the top-level asset/ folder, one level above legacy/
@@ -120,9 +125,6 @@ LoTP.Splash.prototype = {
     },
     create: function() {
         this.input.maxPointers = 1;
-        this.scale.pageAlignVertically = true;
-        this.scale.scaleMode = Phaser.ScaleManager.SHOW_ALL;
-        this.scale.pageAlignHorizontally = true;
         var img = this.add.sprite(this.world.centerX,this.world.centerY,'splashi');
         //img.scale = 0.5;
         img.anchor.setTo(0.5,0.5);
