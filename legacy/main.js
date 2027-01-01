@@ -5,7 +5,7 @@ window.onload = function() {
     //if(window.innerHeight>720)
         //document.getElementById("b").style.marginTop = (window.innerHeight-720)/2+"px";
     
-    LoTP.game = new Phaser.Game(1280,720,Phaser.AUTO,''); 
+    LoTP.game = new Phaser.Game(1280,720,Phaser.AUTO,'stage'); 
 
     LoTP.game.state.add('splash',LoTP.Splash);
     LoTP.game.state.add('menu',LoTP.Menu);
