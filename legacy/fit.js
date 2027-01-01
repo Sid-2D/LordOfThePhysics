@@ -4,13 +4,14 @@
     var W = 1280, H = 720, scale = 1, left = 0, top = 0, turned = false;
 
     function fit() {
-        var w = window.innerWidth, h = window.innerHeight;
+        var stage = document.getElementById('stage'), w = window.innerWidth, h = window.innerHeight;
+        if (!stage) return; // Resized before the page finished loading
         turned = h > w && window.matchMedia('(pointer: coarse)').matches;
         scale = turned ? Math.min(h / W, w / H) : Math.min(w / W, h / H);
         // Screen position of the game's top-left corner.
         left = turned ? (w + H * scale) / 2 : (w - W * scale) / 2;
         top = turned ? (h - W * scale) / 2 : (h - H * scale) / 2;
-        document.getElementById('stage').style.transform =
+        stage.style.transform =
             'translate(' + left + 'px,' + top + 'px) ' + (turned ? 'rotate(90deg) ' : '') + 'scale(' + scale + ')';
     }
 
