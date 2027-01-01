@@ -4,32 +4,35 @@
         <title></title>
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
         <meta charset="UTF-8">
-        <script type ="text/javascript" src ="box2d.js"></script>
-        <script type ="text/javascript" src ="phaser.min.js"></script>
-        <script type ="text/javascript" src ="fit.js"></script>
-        <script type ="text/javascript" src ="main.js"></script> 
-        <script type ="text/javascript" src ="splash.js"></script>
-        <script type ="text/javascript" src ="Menu.js"></script>
-        <script type ="text/javascript" src ="Message.js"></script>
-        <script type ="text/javascript" src ="Level1.js"></script>
-        <script type ="text/javascript" src ="Level2.js"></script>
-        <script type ="text/javascript" src ="Level3.js"></script>
-        <script type ="text/javascript" src ="Level4.js"></script>
-        <script type ="text/javascript" src ="Level5.js"></script>
-        <script type ="text/javascript" src ="Level6.js"></script>
-        <script type ="text/javascript" src ="Level7.js"></script>
-        <script type ="text/javascript" src ="Level8.js"></script>
-        <script type ="text/javascript" src ="Level9.js"></script>
-        <script type ="text/javascript" src ="Level10.js"></script>
-        <script type ="text/javascript" src ="lSelect.js"></script>
+        <script defer type ="text/javascript" src ="box2d.js"></script>
+        <script defer type ="text/javascript" src ="phaser.min.js"></script>
+        <script defer type ="text/javascript" src ="fit.js"></script>
+        <script defer type ="text/javascript" src ="main.js"></script> 
+        <script defer type ="text/javascript" src ="splash.js"></script>
+        <script defer type ="text/javascript" src ="Menu.js"></script>
+        <script defer type ="text/javascript" src ="Message.js"></script>
+        <script defer type ="text/javascript" src ="Level1.js"></script>
+        <script defer type ="text/javascript" src ="Level2.js"></script>
+        <script defer type ="text/javascript" src ="Level3.js"></script>
+        <script defer type ="text/javascript" src ="Level4.js"></script>
+        <script defer type ="text/javascript" src ="Level5.js"></script>
+        <script defer type ="text/javascript" src ="Level6.js"></script>
+        <script defer type ="text/javascript" src ="Level7.js"></script>
+        <script defer type ="text/javascript" src ="Level8.js"></script>
+        <script defer type ="text/javascript" src ="Level9.js"></script>
+        <script defer type ="text/javascript" src ="Level10.js"></script>
+        <script defer type ="text/javascript" src ="lSelect.js"></script>
         <style>
             /* fit.js scales #stage to the screen, and turns it sideways on a phone held upright. */
             html, body { width: 100%; height: 100%; overflow: hidden; touch-action: none; }
             #stage { position: fixed; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+            #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1; color: #c9a89c; font: 24px monospace; }
+            @media (orientation: portrait) and (pointer: coarse) { #loading { transform: rotate(90deg); } }
         </style>
     </head>
     <body id = "b" style="padding: 0; margin: 0;background-color: #000;">
         <div id="stage"></div>
+        <div id="loading" role="status">Loading...</div>
         
       <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "36f485bd0abd47f98c217456806247c3"}'></script><!-- End Cloudflare Web Analytics -->
     </body>

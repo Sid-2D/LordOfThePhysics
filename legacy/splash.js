@@ -6,6 +6,11 @@ LoTP.Splash.prototype = {
   
     preload: function () {
 
+        var loading = document.getElementById('loading');
+        this.load.onFileComplete.add(function (progress) {
+            loading.textContent = 'Loading... ' + progress + '%';
+        });
+
         // Here we load the assets required for our preloader (in this case a 
         // background and a loading bar)
         // Images stay in the top-level asset/ folder, one level above legacy/
@@ -119,6 +124,7 @@ LoTP.Splash.prototype = {
         this.load.image('bk','asset/levelS/back.png');
     },
     create: function() {
+        document.getElementById('loading').style.display = 'none';
         this.input.maxPointers = 1;
         var img = this.add.sprite(this.world.centerX,this.world.centerY,'splashi');
         //img.scale = 0.5;
